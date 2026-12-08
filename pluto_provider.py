@@ -111,7 +111,7 @@ class PlutoProvider(BaseProvider):
                                   f"&includeExtendedEvents=true&masterJWTPassthrough=true")
 
                 stream_url = (f"https://ipv4.pluto.tv/api/tn/video/playout/v2/stitch/hls/channel/{channel_id}/master.m3u8"
-                              f"?{self.stitcher_params}&jwt={token}{quality_suffix}")
+                              f"?{self.stitcher_params}&jwt={token}{quality_suffix}|http-user-agent='{self.get_user_agent()}'")
                 
                 processed_channels.append({'id': str(channel_id), 'name': name, 'stream_url': stream_url, 'logo': logo, 'group': group})
             return processed_channels
